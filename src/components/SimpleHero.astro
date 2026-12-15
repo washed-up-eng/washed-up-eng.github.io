@@ -3,48 +3,99 @@ interface Props {
 	imageSrc: string;
 	imageAlt: string;
 	imagePosition?: string;
-	greeting: string;
 }
 
-const { imageSrc, imageAlt, imagePosition = '50% 50%', greeting } = Astro.props;
+const { imageSrc, imageAlt, imagePosition = '50% 35%' } = Astro.props;
 ---
 
-<section class="hero">
-	<img src={imageSrc} alt={imageAlt} style={`object-position: ${imagePosition};`} />
-	<p>{greeting}</p>
+<section class="intro" aria-labelledby="intro-title">
+	<div class="introduction">
+		<h1 id="intro-title">Hi, I’m Sijae Brown.</h1>
+		<p>I’m a product manager at <a href="https://www.floathealth.com/" target="_blank" rel="noreferrer noopener">Float Health</a>, with a background in ML research and software engineering.</p>
+		<p>I grew up in the Ozarks. These days, <span class="place">Boulder, Colorado</span> is home.</p>
+		<p>Away from work, I'm either getting up to something in the mountains or out riding horses with friends.</p>
+	</div>
+	<aside class="profile" aria-label="Photo and contact information">
+		<img src={imageSrc} alt={imageAlt} style={`object-position: ${imagePosition};`} width="2316" height="3088" fetchpriority="high" decoding="async" />
+		<slot />
+	</aside>
 </section>
 
 <style>
-	.hero {
+	.intro {
 		display: grid;
-		grid-template-columns: minmax(0, 1fr);
-		gap: 1.05rem;
-		height: 100%;
-		align-content: center;
+		grid-template-columns: minmax(0, 1fr) 220px;
+		gap: clamp(3rem, 8vw, 7.5rem);
+		align-items: start;
+		padding: 4.5rem 0 3.5rem;
+	}
+
+	h1 {
+		margin: 0 0 1.5rem;
+		font-family: var(--serif);
+		font-size: clamp(2rem, 3.8vw, 2.75rem);
+		font-weight: 400;
+		letter-spacing: -0.035em;
+		line-height: 1.15;
+	}
+
+	.introduction p {
+		margin: 0 0 1rem;
+		font-family: var(--serif);
+		font-size: clamp(1.25rem, 2.15vw, 1.5rem);
+		line-height: 1.5;
+	}
+
+	.introduction p:last-child {
+		margin-bottom: 0;
+	}
+
+	.place {
+		white-space: nowrap;
+	}
+
+	.profile {
+		text-align: center;
+		padding-top: 0.25rem;
 	}
 
 	img {
+		display: block;
 		width: 100%;
-		height: clamp(300px, 58svh, 700px);
-		object-fit: contain;
+		height: auto;
+		aspect-ratio: 1;
+		object-fit: cover;
+		border-radius: 50%;
+		margin-bottom: 1.5rem;
 	}
 
-	p {
-		margin: 0;
-		font-size: clamp(1.15rem, 2.1vw, 1.4rem);
-		line-height: 1.6;
-		width: 100%;
+	@media (max-width: 700px) {
+		.intro {
+			grid-template-columns: minmax(0, 1fr) 160px;
+			gap: 2rem;
+			padding: 3rem 0;
+		}
 	}
 
-	@media (min-width: 820px) {
-		.hero {
-			grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
-			gap: 1.4rem;
+	@media (max-width: 540px) {
+		.intro {
+			grid-template-columns: 1fr;
+			gap: 2rem;
+			padding: 2.5rem 0;
+		}
+
+		.profile {
+			display: flex;
 			align-items: center;
+			gap: 1.5rem;
+			text-align: left;
+			padding: 0;
 		}
 
 		img {
-			height: clamp(380px, 70svh, 760px);
+			width: 112px;
+			flex-shrink: 0;
+			margin: 0;
 		}
 	}
 </style>

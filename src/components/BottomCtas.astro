@@ -6,7 +6,6 @@ interface LinkItem {
 
 interface Props {
 	links: {
-		requestResume: LinkItem;
 		linkedin: LinkItem;
 		github: LinkItem;
 	};
@@ -16,50 +15,35 @@ interface Props {
 const { links, microcopy } = Astro.props;
 ---
 
-<section class="bottom-ctas">
-	<div class="row">
-		<a class="button" href={links.requestResume.href} target="_blank" rel="noreferrer">{links.requestResume.label}</a>
-		<a class="link" href={links.linkedin.href} target="_blank" rel="noreferrer">{links.linkedin.label}</a>
-		<a class="link" href={links.github.href} target="_blank" rel="noreferrer">{links.github.label}</a>
-	</div>
+<div id="contact" class="contact">
+	<h2>Find me online</h2>
+	<ul>
+		<li><a href={links.linkedin.href} target="_blank" rel="noreferrer noopener">{links.linkedin.label}</a></li>
+		<li><a href={links.github.href} target="_blank" rel="noreferrer noopener">{links.github.label}</a></li>
+	</ul>
 	<p>{microcopy}</p>
-</section>
+</div>
 
 <style>
-	.bottom-ctas {
-		display: grid;
-		gap: 0.75rem;
-		padding: 0.35rem 0.2rem 0;
+	h2 {
+		margin: 0 0 0.5rem;
+		font-size: 0.8125rem;
+		font-weight: 600;
+		line-height: 1.4;
 	}
 
-	.row {
-		display: flex;
-		align-items: center;
-		gap: 0.8rem;
-		flex-wrap: wrap;
-	}
-
-	.button {
-		text-decoration: none;
-		padding: 0.68rem 1rem;
-		border-radius: 0.7rem;
-		font-family: 'Space Grotesk', sans-serif;
-		font-weight: 700;
-		color: #f6fffe;
-		background: linear-gradient(120deg, var(--accent) 0%, var(--accent-soft) 100%);
-	}
-
-	.link {
-		font-family: 'Space Grotesk', sans-serif;
-		font-weight: 700;
-		color: var(--ink);
-		text-underline-offset: 0.2em;
+	ul {
+		margin: 0;
+		padding: 0;
+		list-style: none;
+		font-size: 0.875rem;
+		line-height: 1.7;
 	}
 
 	p {
-		margin: 0;
-		font-size: 0.92rem;
+		margin: 0.75rem 0 0;
+		font-size: 0.75rem;
+		line-height: 1.5;
 		color: var(--steel);
-		line-height: 1.55;
 	}
 </style>

@@ -5,34 +5,30 @@ interface Props {
 }
 
 const { title, body } = Astro.props;
+const paragraphs = body.split('\n\n');
 ---
 
-<section class="about">
+<div class="about">
 	<h2>{title}</h2>
-	<p>{body}</p>
-</section>
+	{paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+</div>
 
 <style>
-	.about {
-		display: grid;
-		gap: 0.9rem;
-		padding: 1.2rem;
-		border-radius: 1.2rem;
-		background: rgba(255, 255, 255, 0.72);
-		border: 1px solid rgba(21, 91, 90, 0.14);
-	}
-
 	h2 {
-		margin: 0;
-		font-family: 'Space Grotesk', sans-serif;
-		font-size: 1.2rem;
+		margin: 0 0 1rem;
+		font-size: 0.875rem;
+		font-weight: 600;
 	}
 
 	p {
-		margin: 0;
-		line-height: 1.75;
-		color: var(--steel);
-		width: 100%;
-		white-space: pre-line;
+		max-width: 42rem;
+		margin: 0 0 1rem;
+		font-family: var(--serif);
+		font-size: 1.125rem;
+		line-height: 1.6;
+	}
+
+	p:last-child {
+		margin-bottom: 0;
 	}
 </style>

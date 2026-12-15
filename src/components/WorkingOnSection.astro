@@ -1,44 +1,71 @@
 ---
 interface Props {
 	title: string;
-	items: string[];
+	items: { label: string; title: string; description: string; href?: string }[];
 }
 
 const { title, items } = Astro.props;
 ---
 
-<section class="working-on">
+<div class="working-on">
 	<h2>{title}</h2>
 	<ul>
-		{items.map((item) => <li>{item}</li>)}
+		{items.map((item) => (
+			<li>
+				<p class="label">{item.label}</p>
+				<h3>{item.href ? <a href={item.href} target="_blank" rel="noreferrer noopener">{item.title}</a> : item.title}</h3>
+				<p class="description">{item.description}</p>
+			</li>
+		))}
 	</ul>
-</section>
+</div>
 
 <style>
-	.working-on {
-		display: grid;
-		gap: 0.9rem;
-		padding: 1.2rem;
-		border-radius: 1.2rem;
-		background: rgba(255, 255, 255, 0.72);
-		border: 1px solid rgba(21, 91, 90, 0.14);
-	}
-
 	h2 {
-		margin: 0;
-		font-family: 'Space Grotesk', sans-serif;
-		font-size: 1.2rem;
+		margin: 0 0 1.75rem;
+		font-size: 0.875rem;
+		font-weight: 600;
 	}
 
 	ul {
-		margin: 0;
-		padding-left: 1.1rem;
 		display: grid;
-		gap: 0.55rem;
+		grid-template-columns: repeat(4, minmax(0, 1fr));
+		gap: 2rem;
+		margin: 0;
+		padding: 0;
+		list-style: none;
 	}
 
-	li {
-		line-height: 1.65;
+	.label {
+		margin: 0 0 0.5rem;
+		font-size: 0.75rem;
 		color: var(--steel);
+	}
+
+	h3 {
+		margin: 0 0 0.5rem;
+		font-size: 1rem;
+		font-weight: 600;
+		line-height: 1.4;
+		letter-spacing: -0.02em;
+	}
+
+	.description {
+		margin: 0;
+		font-size: 0.875rem;
+		line-height: 1.6;
+	}
+
+	@media (max-width: 800px) {
+		ul {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+			gap: 1.75rem 2rem;
+		}
+	}
+
+	@media (max-width: 360px) {
+		ul {
+			grid-template-columns: 1fr;
+		}
 	}
 </style>
